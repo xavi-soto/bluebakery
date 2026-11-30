@@ -1,5 +1,5 @@
 Fotos de las tarjetas (originales en img/):
-- desayuno-clasico.jpg + -600.webp / -1000.webp
+- desayuno-clasico.jpg + -800.webp / -1400.webp
 - desayuno-bluebakery.jpg + webp
 - desayuno-bluebakery-plus.jpg + webp
 - almuerzo-bluebakery.jpg + webp

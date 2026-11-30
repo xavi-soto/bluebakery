@@ -458,6 +458,10 @@ html { scroll-padding-top: 5rem; }
 
 /* Las fotos reales son casi cuadradas: 1:1 muestra la mesa completa */
 .tarjeta .foto { aspect-ratio: 1 / 1; }
+/* Zoom del 20 % para acercar el desayuno (la figura recorta lo que sobra) */
+.tarjeta .foto img { transform: scale(1.2); }
+/* Almuerzo: el zoom se desplaza un poco a la derecha para no cortar el bocadillo */
+.tarjeta:nth-child(4) .foto img { transform-origin: 55% 50%; }
 
 .tarjeta__cuerpo {
   display: flex;
@@ -815,3 +819,24 @@ html { scroll-padding-top: 5rem; }
 .cierre__bloque { align-items: center; }
 .cierre__texto { margin-left: auto; margin-right: auto; }
 .carta__interior { padding-top: calc(var(--aire) * 0.6); }
+
+/* ---------- Desayunos en ordenador: tarjetas separadas ----------
+   Hueco entre tarjetas y margen lateral. Las tarjetas que eran crema
+   pasan a arena-clara para no fundirse con el fondo (tinta 12,39:1). */
+@media (min-width: 64rem) {
+  .desayunos { padding-bottom: clamp(2.5rem, 1.5rem + 2vw, 4rem); }
+  .tarjetas {
+    gap: clamp(0.5rem, 0.25rem + 0.4vw, 0.75rem);
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+  .tarjeta:nth-child(n) { background: var(--arena-clara); }
+}
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  .tarjeta:nth-child(1),
+  .tarjeta:nth-child(4) { background: var(--azul); }
+}
+@media (min-width: 75rem) {
+  .tarjeta:nth-child(odd) { background: var(--azul); }
+}
