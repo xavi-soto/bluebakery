@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bluebakery · Cafetería</title>
+  <meta name="description" content="Bluebakery, cafetería. Desayunos con el café que prefieras, tostadas, croissant y zumo de naranja.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" href="img/logo-simbolo.png">
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="img/portada-960.webp 960w, img/portada-1600.webp 1600w, img/portada-2400.webp 2400w"
+        imagesizes="100vw">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- Cabecera fija. Arriba del todo: transparente y logo grande sobre la foto.
+       Al bajar: el logo se encoge hasta el centro y la barra pasa a --noche.
+       La JS (js/cabecera.js) escribe --p (0 = arriba, 1 = aterrizado). -->
+  <header class="cabecera" id="cabecera">
+    <nav class="cabecera__nav" aria-label="Principal">
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-movil">
+        <span class="menu-boton__icono" aria-hidden="true"></span>
+        <span class="oculto">Navegación</span>
+      </button>
+
+      <ul class="enlaces enlaces--izq" role="list">
+        <li><a class="enlace" href="#carta">Carta</a></li>
+        <li><a class="enlace" href="#desayunos">Desayunos</a></li>
+      </ul>
+
+      <a class="marca neon neon--encendido" href="#inicio" aria-label="Bluebakery, ir al inicio">
+        <img class="marca__simbolo" src="img/logo-simbolo.png" alt="" width="754" height="757">
+        <span class="marca__nombre" aria-hidden="true">BLUEBAKERY</span>
+      </a>
+
+      <ul class="enlaces enlaces--der" role="list">
+        <li><a class="enlace" href="#visitanos">Visítanos</a></li>
+      </ul>
+
+      <div class="menu-movil" id="menu-movil" hidden>
+        <ul role="list">
+          <li><a class="menu-movil__enlace" href="#carta">Carta</a></li>
+          <li><a class="menu-movil__enlace" href="#desayunos">Desayunos</a></li>
+          <li><a class="menu-movil__enlace" href="#visitanos">Visítanos</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="portada" id="inicio" aria-labelledby="hero-titulo">
+      <!-- Foto decorativa (alt vacío): el mensaje lo da el titular.
+           WebP en 3 tamaños; portada.jpg original como respaldo. -->
+      <picture class="portada__imagen">
+        <source type="image/webp"
+                srcset="img/portada-960.webp 960w, img/portada-1600.webp 1600w, img/portada-2400.webp 2400w"
+                sizes="100vw">
+        <img src="img/portada.jpg" alt="" width="3442" height="2290"
+             fetchpriority="high" loading="eager">
+      </picture>
+      <div class="hero__texto">
+        <h1 id="hero-titulo" class="hero__titulo">El desayuno de cada día, hecho con calma.</h1>
+        <p class="hero__intro">Café a tu gusto, tostadas, croissant y zumo de naranja. Pasa, siéntate y empieza bien la mañana.</p>
+      </div>
+    </section>
+
+    <!-- DESAYUNOS -->
+    <section class="desayunos" id="desayunos" aria-labelledby="desayunos-titulo">
+      <div class="desayunos__cabeza">
+        <h2 id="desayunos-titulo" class="seccion-titulo">Nuestros desayunos</h2>
+        <p class="desayunos__intro">Cuatro formas de empezar el día.</p>
+      </div>
+
+      <ul class="tarjetas" role="list">
+        <li class="tarjeta">
+          <!-- FOTO: img/fotos/desayuno-clasico (original en img/) -->
+          <figure class="foto foto--arena">
+            <picture>
+              <source type="image/webp" srcset="img/fotos/desayuno-clasico-600.webp 600w, img/fotos/desayuno-clasico-1000.webp 1000w" sizes="(min-width: 75rem) 25vw, (min-width: 40rem) 50vw, 100vw">
+              <img src="img/fotos/desayuno-clasico.jpg" alt="Desayuno clásico: café con leche y croissant sobre mesa de madera" width="1000" height="1024" loading="lazy">
+            </picture>
+            <span class="foto__marcador" aria-hidden="true">Foto: desayuno-clasico.jpg</span>
+          </figure>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__titulo">Desayuno clásico</h3>
+            <p class="tarjeta__precio"><span class="oculto">Precio: </span>2,50&nbsp;€</p>
+            <p class="tarjeta__desc">Cualquier café, media tostada o croissant.</p>
+          </div>
+        </li>
+
+        <li class="tarjeta">
+          <!-- FOTO: img/fotos/desayuno-bluebakery (original en img/) -->
+          <figure class="foto foto--azul">
+            <picture>
+              <source type="image/webp" srcset="img/fotos/desayuno-bluebakery-600.webp 600w, img/fotos/desayuno-bluebakery-1000.webp 1000w" sizes="(min-width: 75rem) 25vw, (min-width: 40rem) 50vw, 100vw">
+              <img src="img/fotos/desayuno-bluebakery.jpg" alt="Desayuno Bluebakery: café con leche, croissant con mantequilla y mermelada y zumo de naranja" width="1000" height="1024" loading="lazy">
+            </picture>
+            <span class="foto__marcador" aria-hidden="true">Foto: desayuno-bluebakery.jpg</span>
+          </figure>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__titulo">Desayuno Bluebakery</h3>
+            <p class="tarjeta__precio"><span class="oculto">Precio: </span>3,50&nbsp;€</p>
+            <p class="tarjeta__desc">Cualquier café, tostada completa o croissant, mantequilla y mermelada, zumo de naranja.</p>
+          </div>
+        </li>
+
+        <li class="tarjeta">
+          <!-- FOTO: img/fotos/desayuno-bluebakery-plus (original en img/) -->
+          <figure class="foto foto--arena">
+            <picture>
+              <source type="image/webp" srcset="img/fotos/desayuno-bluebakery-plus-600.webp 600w, img/fotos/desayuno-bluebakery-plus-1000.webp 1000w" sizes="(min-width: 75rem) 25vw, (min-width: 40rem) 50vw, 100vw">
+              <img src="img/fotos/desayuno-bluebakery-plus.jpg" alt="Desayuno Bluebakery Plus: café con leche, croissant mixto de jamón y queso y zumo de naranja" width="1000" height="1024" loading="lazy">
+            </picture>
+            <span class="foto__marcador" aria-hidden="true">Foto: desayuno-bluebakery-plus.jpg</span>
+          </figure>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__titulo">Desayuno Bluebakery Plus</h3>
+            <p class="tarjeta__precio"><span class="oculto">Precio: </span>5,50&nbsp;€</p>
+            <p class="tarjeta__desc">Cualquier café, tostada con suplemento o croissant mixto, zumo de naranja.</p>
+          </div>
+        </li>
+
+        <li class="tarjeta">
+          <!-- FOTO: img/fotos/almuerzo-bluebakery (original en img/) -->
+          <figure class="foto foto--azul">
+            <picture>
+              <source type="image/webp" srcset="img/fotos/almuerzo-bluebakery-600.webp 600w, img/fotos/almuerzo-bluebakery-1000.webp 1000w" sizes="(min-width: 75rem) 25vw, (min-width: 40rem) 50vw, 100vw">
+              <img src="img/fotos/almuerzo-bluebakery.jpg" alt="Almuerzo Bluebakery: bocadillo de jamón serrano y queso con un refresco de cola" width="1000" height="1024" loading="lazy">
+            </picture>
+            <span class="foto__marcador" aria-hidden="true">Foto: almuerzo-bluebakery.jpg</span>
+          </figure>
+          <div class="tarjeta__cuerpo">
+            <h3 class="tarjeta__titulo">Almuerzo Bluebakery</h3>
+            <p class="tarjeta__precio"><span class="oculto">Precio: </span>5,70&nbsp;€</p>
+            <p class="tarjeta__desc">Bocadillo de vitrina, refresco.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ESPECIAL DE LA SEMANA — solo visual.
+         Para cambiar el especial se edita A MANO este bloque:
+         nombre (h3), precio, descripción, texto alternativo de la foto
+         y la foto (img/fotos/especial.jpg; si no existe se ve el hueco). -->
+    <section class="especial" id="especial" aria-labelledby="especial-titulo">
+      <div class="especial__interior">
+        <h2 id="especial-titulo" class="seccion-titulo">Especial de la semana</h2>
+
+        <article class="especial__tarjeta">
+          <figure class="foto foto--arena especial__foto">
+            <img src="img/fotos/especial.jpg" alt="Gofre de arándanos con nata" width="1000" height="1000" loading="lazy">
+            <span class="foto__marcador" aria-hidden="true">Foto del especial: especial.jpg</span>
+          </figure>
+          <div class="tarjeta__cuerpo especial__cuerpo">
+            <h3 class="tarjeta__titulo">Gofre de arándanos</h3>
+            <p class="tarjeta__precio pendiente"><span class="oculto">Precio: </span>[pendiente]</p>
+            <p class="tarjeta__desc">Recién hecho, con arándanos y nata. Solo esta semana.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CARTA — sin precios todavía (pendiente). -->
+    <section class="carta" id="carta" aria-labelledby="carta-titulo">
+      <div class="carta__interior">
+        <h2 id="carta-titulo" class="seccion-titulo">Carta</h2>
+        <p class="carta__texto">Para la tarde, para brindar o para llevar.</p>
+
+        <div class="carta__grupos">
+        <section class="carta__grupo" aria-labelledby="carta-meriendas">
+          <h3 id="carta-meriendas" class="carta__categoria">Meriendas</h3>
+          <ul class="carta__lista" role="list">
+            <li class="carta__item">Gofres</li>
+            <li class="carta__item">Pieza de pan</li>
+            <li class="carta__item">Café</li>
+          </ul>
+        </section>
+          <!-- Cócteles: "Mojito" y "Piña colada" son de EJEMPLO, confirmar con el cliente -->
+        <section class="carta__grupo" aria-labelledby="carta-cocteles">
+          <h3 id="carta-cocteles" class="carta__categoria">Cócteles</h3>
+          <ul class="carta__lista" role="list">
+            <li class="carta__item">Frutas tropicales</li>
+            <li class="carta__item">Frutos rojos</li>
+            <li class="carta__item">Margarita</li>
+            <li class="carta__item">Mojito</li>
+            <li class="carta__item">Piña colada</li>
+          </ul>
+        </section>
+        <section class="carta__grupo" aria-labelledby="carta-smoothies">
+          <h3 id="carta-smoothies" class="carta__categoria">Smoothies</h3>
+          <ul class="carta__lista" role="list">
+            <li class="carta__item">Fresa</li>
+            <li class="carta__item">Chocolate</li>
+            <li class="carta__item">Blueberry</li>
+            <li class="carta__item">Green Power</li>
+            <li class="carta__item">Blue</li>
+          </ul>
+        </section>
+        </div>
+
+        <p class="carta__nota pendiente">Precios [pendiente]</p>
+        <!-- Destino pendiente: enlazar aquí la carta completa (página o PDF) cuando exista -->
+        <a class="boton" href="#carta">Ver carta completa</a>
+      </div>
+    </section>
+
+    <!-- CLUB DEL CAFÉ — solo visual: la tarjeta es una ilustración, no registra nada. -->
+    <section class="club" id="club" aria-labelledby="club-titulo">
+      <svg width="0" height="0" class="oculto" aria-hidden="true" focusable="false">
+        <symbol id="icono-taza" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/>
+          <path d="M16 11.5h1.25a2.25 2.25 0 0 1 0 4.5H15.6"/>
+          <path d="M9 4.5c-.8.9.8 1.6 0 2.5M12.5 4.5c-.8.9.8 1.6 0 2.5"/>
+        </symbol>
+      </svg>
+      <div class="club__interior">
+        <div class="club__texto">
+          <h2 id="club-titulo" class="seccion-titulo">Club del café</h2>
+          <p class="club__gancho">Tu sexto café, gratis</p>
+          <p class="club__como">Te sellamos la tarjeta en el local con cada café.</p>
+        </div>
+
+        <div class="club__tarjeta">
+          <div class="sellos" role="img" aria-label="Tarjeta de ejemplo: 5 de 6 sellos, el sexto café es gratis">
+            <span class="sello"><svg class="sello__taza" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icono-taza"/></svg></span>
+            <span class="sello"><svg class="sello__taza" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icono-taza"/></svg></span>
+            <span class="sello"><svg class="sello__taza" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icono-taza"/></svg></span>
+            <span class="sello"><svg class="sello__taza" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icono-taza"/></svg></span>
+            <span class="sello"><svg class="sello__taza" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icono-taza"/></svg></span>
+            <span class="sello sello--regalo"><svg class="sello__taza" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icono-taza"/></svg></span>
+            <span class="sellos__gratis" aria-hidden="true">¡Gratis!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="cierre" id="visitanos" aria-labelledby="cierre-titulo">
+      <div class="cierre__interior">
+        <h2 id="cierre-titulo" class="seccion-titulo">Ven a desayunar</h2>
+
+        <div class="cierre__columnas">
+          <div class="cierre__bloque">
+            <h3 class="cierre__subtitulo">Dirección</h3>
+            <address class="cierre__direccion">
+              Carretera Escriva 31<br>
+              Valencia 46007
+            </address>
+            <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Carretera+Escriva+31%2C+46007+Valencia"
+               target="_blank" rel="noopener">Ver Maps<span class="oculto"> (se abre en una pestaña nueva)</span></a>
+          </div>
+
+          <div class="cierre__bloque">
+            <h3 class="cierre__subtitulo">Elige y recoge</h3>
+            <p class="cierre__texto">Elige de la carta, te lo dejamos preparado y pasas a recogerlo. Rápido y fácil.</p>
+            <!-- Maqueta: lleva a la carta (pendiente). Sin pedido ni pago. -->
+            <a class="boton" href="#carta">Elige y recoge</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie neon">
+    <div class="pie__interior">
+      <img class="pie__simbolo" src="img/logo-simbolo.png" alt="Bluebakery" width="754" height="757">
+      <dl class="pie__datos">
+        <div>
+          <dt>Horario</dt>
+          <dd>Lunes a sábado, de 6:30 a 22:00</dd>
+        </div>
+        <div>
+          <dt>Teléfono</dt>
+          <dd><a class="pie__tel" href="tel:+34600337182">600 33 71 82</a></dd>
+        </div>
+      </dl>
+      <p class="pie__copy">© 2026 Bluebakery</p>
+    </div>
+  </footer>
+
+  <script src="js/cabecera.js"></script>
+  <script src="js/fotos.js"></script>
+</body>
+</html>

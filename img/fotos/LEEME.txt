@@ -1,0 +1,7 @@
+Fotos de las tarjetas (originales en img/):
+- desayuno-clasico.jpg + -600.webp / -1000.webp
+- desayuno-bluebakery.jpg + webp
+- desayuno-bluebakery-plus.jpg + webp
+- almuerzo-bluebakery.jpg + webp
+Para cambiar una foto: sustituir el .jpg y regenerar los .webp con el mismo nombre.
+Si falta alguna, la tarjeta muestra el marcador de color.
