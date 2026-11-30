@@ -153,7 +153,10 @@
 
         <article class="especial__tarjeta">
           <figure class="foto foto--arena especial__foto">
-            <img src="img/fotos/especial.jpg" alt="Gofre de arándanos con nata" width="1000" height="1000" loading="lazy">
+            <picture>
+              <source type="image/webp" srcset="img/fotos/especial-800.webp 800w, img/fotos/especial-1400.webp 1400w" sizes="(min-width: 48rem) 50vw, 180vw">
+              <img src="img/fotos/especial.jpg" alt="Gofre de arándanos con nata y salsa de frutos rojos, con un café al fondo" width="1408" height="768" loading="lazy">
+            </picture>
             <span class="foto__marcador" aria-hidden="true">Foto del especial: especial.jpg</span>
           </figure>
           <div class="tarjeta__cuerpo especial__cuerpo">
